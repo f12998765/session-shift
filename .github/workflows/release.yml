@@ -2,34 +2,45 @@ name: Release
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: [main, master]
+    tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  package:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      # 扩展没有依赖、没有编译步骤：src/ 本身就是可加载的产物
-      - name: Check tag matches manifest version
+      # 扩展没有依赖、没有编译步骤：src/ 就是可直接加载的目录
+      - name: Resolve version
+        id: ver
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
-          VERSION_NAME="$(node -p "const m=require('./src/manifest.json'); m.version_name || m.version")"
           VERSION="$(node -p "require('./src/manifest.json').version")"
-          if [ "$TAG" != "$VERSION_NAME" ] && [ "$TAG" != "$VERSION" ]; then
-            echo "Tag v$TAG does not match manifest version ($VERSION_NAME / $VERSION)" >&2
-            exit 1
-          fi
+          VERSION_NAME="$(node -p "require('./src/manifest.json').version_name || require('./src/manifest.json').version")"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
 
-      - name: Build & package
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            TAG="${GITHUB_REF_NAME#v}"
+            if [ "$TAG" != "$VERSION_NAME" ] && [ "$TAG" != "$VERSION" ]; then
+              echo "Tag v$TAG does not match manifest version ($VERSION_NAME / $VERSION)" >&2
+              exit 1
+            fi
+          fi
+          echo "Releasing v$VERSION_NAME"
+
+      - name: Package extension
         run: npm run package
 
-      - name: Attach packaged ZIP to the release
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.ver.outputs.version_name }}
+          name: v${{ steps.ver.outputs.version_name }}
           files: releases/session_shift_v*.zip
           generate_release_notes: true
+          make_latest: true

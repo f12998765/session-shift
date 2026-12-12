@@ -1,6 +1,6 @@
 {
   "name": "session-shift",
-  "version": "0.1.4.1-x0.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Multi-account session manager for Chrome (MV3). No build step, no dependencies.",

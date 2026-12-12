@@ -2,7 +2,7 @@
 
 > 在同一个 Chrome 里维护多套互相隔离的登录身份。每个「配置」是一套独立的 cookie 与网页存储，切换配置时整页重载，互不串号。
 
-**版本：v0.1.4.1-x0.1** · Manifest V3 · 无依赖、无编译步骤
+**版本：v0.2.0** · Manifest V3 · 无依赖、无编译步骤
 
 ![配置管理](docs/screenshot-options.png)
 
@@ -41,14 +41,17 @@
 
 ## 安装
 
+不需要本地安装依赖或编译，`src/` 就是可直接加载的扩展目录：
+
 ```bash
 git clone <this-repo> && cd session-shift
-npm run build          # 只是把 src/ 拷到 dist/，没有依赖、没有编译
 ```
 
 1. 打开 `chrome://extensions`
 2. 右上角开启「开发者模式」
-3. 「加载已解压的扩展程序」→ 选择 `dist/`（或直接选 `src/`）
+3. 「加载已解压的扩展程序」→ 选择仓库里的 **`src/`**
+
+（`npm run build` 只是把 `src/` 拷成 `dist/`，`npm run package` 打 zip，两者都只在发布时用得到。）
 
 ## 目录结构
 
@@ -76,12 +79,27 @@ scripts/
 
 ## 发布
 
+版本号写在 `src/manifest.json`：`version`（纯数字，Chrome 要求）+ `version_name`（展示名）。当前是 `0.2.0`。
+
+**方式一：推送到 main（推荐）**
+
 ```bash
-# 版本号写在 src/manifest.json：version（数字，给 Chrome）+ version_name（展示用）
-git tag v0.1.4.1-x0.1 && git push origin v0.1.4.1-x0.1
+git push origin main
 ```
 
-推 tag 会触发 `.github/workflows/release.yml`：校验 tag 与 `manifest.json` 的 `version_name`（或 `version`）一致 → 打包 `releases/session_shift_v*.zip` → 附加到 GitHub Release。
+`.github/workflows/release.yml` 会在每次 push 到 `main`/`master` 时自动：读取 `manifest.json` 的版本 → 打包 `releases/session_shift_v*.zip` → 创建/更新对应 tag `v<版本>` 的 GitHub Release 并附上 zip。
+
+**方式二：打 tag**
+
+```bash
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+tag 必须是 `v<version_name>` 或 `v<version>`，否则 workflow 会直接失败，避免版本号对不上。
+
+也可以在 Actions 页面手动触发（`workflow_dispatch`）。
+
+> 注意：main 上每次 push 都会重发同一个版本号。发版前先改 `manifest.json` 的版本，否则只是覆盖同名 Release。
 
 ## 已知限制
 
