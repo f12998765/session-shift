@@ -345,9 +345,11 @@ function hueToHex(hue) {
   return "#" + rgb.map((v) => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 function paintBand(hex) {
+  const thumb = $("bandThumb");
+  if (!thumb) return;
   const hue = hexToHue(hex);
-  $("bandThumb").style.left = `${(hue / 360) * 100}%`;
-  $("bandThumb").style.background = hex;
+  thumb.style.left = `${(hue / 360) * 100}%`;
+  thumb.style.background = hex;
 }
 function openEditSheet(fav) {
   state.editing = fav;
@@ -418,8 +420,10 @@ function colorFromHue(hue) {
   return "#" + rgb.map((v) => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 function paintProfileBand(hue) {
-  $("pThumb").style.left = `${(hue / 360) * 100}%`;
-  $("pThumb").style.background = colorFromHue(hue);
+  const thumb = $("pThumb");
+  if (!thumb) return;
+  thumb.style.left = `${(hue / 360) * 100}%`;
+  thumb.style.background = colorFromHue(hue);
 }
 
 /* ---------------- 菜单 / 颜色 ---------------- */
@@ -432,57 +436,6 @@ function closePopover() {
 }
 const onDocDown = (e) => { if (popover && !popover.contains(e.target)) closePopover(); };
 const onKey = (e) => { if (e.key === "Escape") closePopover(); };
-
-function placePopover(pop, anchor) {
-  document.body.appendChild(pop);
-  const r = anchor.getBoundingClientRect();
-  const w = pop.offsetWidth, h = pop.offsetHeight;
-  pop.style.left = `${Math.min(Math.max(8, r.right - w), innerWidth - w - 8)}px`;
-  let top = r.bottom + 6;
-  if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 6);
-  pop.style.top = `${top}px`;
-  pop.style.transformOrigin = `${r.right - 24}px ${r.top}px`;
-}
-
-function openProfileColor(anchor, profile) {
-  closePopover();
-  const pop = el("div", { class: "pop", style: "width:236px;padding:12px" });
-  pop.innerHTML = `
-    <div style="font-size:11.5px;color:var(--tx4);font-weight:600;margin:2px 2px 10px;letter-spacing:.04em">配置颜色</div>
-    <div class="band" id="profileBand"><i></i><span class="thumb" id="profileThumb"></span></div>
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
-      <button class="btn ghost" id="profileColorCancel">取消</button>
-      <button class="btn primary" id="profileColorOk">应用</button>
-    </div>`;
-  placePopover(pop, anchor);
-  popover = pop;
-
-  let hue = Number.isFinite(Number(profile.hue)) ? Number(profile.hue) : 212;
-  const band = pop.querySelector("#profileBand");
-  const thumb = pop.querySelector("#profileThumb");
-  const paint = () => { thumb.style.left = `${(hue / 360) * 100}%`; thumb.style.background = hueOf(hue); };
-  paint();
-  const pick = (e) => {
-    const r = band.getBoundingClientRect();
-    hue = Math.round(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * 359);
-    paint();
-  };
-  let dragging = false;
-  band.addEventListener("pointerdown", (e) => { dragging = true; band.setPointerCapture(e.pointerId); pick(e); });
-  band.addEventListener("pointermove", (e) => { if (dragging) pick(e); });
-  band.addEventListener("pointerup", () => { dragging = false; });
-  pop.querySelector("#profileColorCancel").addEventListener("click", closePopover);
-  pop.querySelector("#profileColorOk").addEventListener("click", async () => {
-    closePopover();
-    await updateSessionHue(profile.id, hue);
-    await loadAll(); renderAll();
-  });
-
-  setTimeout(() => {
-    document.addEventListener("mousedown", onDocDown, true);
-    document.addEventListener("keydown", onKey, true);
-  }, 0);
-}
 
 /* ---------------- 配置动作 ---------------- */
 async function newProfile() {
@@ -668,6 +621,7 @@ function wire() {
 
   const pBand = $("pBand");
   const pickProfile = (e) => {
+    if (!pBand) return;
     const r = pBand.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
     const hue = Math.round(ratio * 359);
@@ -675,9 +629,9 @@ function wire() {
     paintProfileBand(hue);
   };
   let pDragging = false;
-  pBand.addEventListener("pointerdown", (e) => { pDragging = true; pBand.setPointerCapture(e.pointerId); pickProfile(e); });
-  pBand.addEventListener("pointermove", (e) => { if (pDragging) pickProfile(e); });
-  pBand.addEventListener("pointerup", () => { pDragging = false; });
+  pBand?.addEventListener("pointerdown", (e) => { pDragging = true; pBand.setPointerCapture(e.pointerId); pickProfile(e); });
+  pBand?.addEventListener("pointermove", (e) => { if (pDragging) pickProfile(e); });
+  pBand?.addEventListener("pointerup", () => { pDragging = false; });
   $("pHex").addEventListener("input", () => {
     const v = $("pHex").value.trim();
     if (/^#[0-9a-f]{6}$/i.test(v)) paintProfileBand(hexToHue(v));
@@ -733,6 +687,7 @@ function wire() {
 
   const band = $("editBand");
   const pick = (e) => {
+    if (!band) return;
     const r = band.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
     const hex = hueToHex(ratio * 359);
@@ -740,7 +695,7 @@ function wire() {
     paintBand(hex);
   };
   let dragging = false;
-  band.addEventListener("pointerdown", (e) => { dragging = true; band.setPointerCapture(e.pointerId); pick(e); });
+  band?.addEventListener("pointerdown", (e) => { dragging = true; band.setPointerCapture?.(e.pointerId); pick(e); });
   band.addEventListener("pointermove", (e) => { if (dragging) pick(e); });
   band.addEventListener("pointerup", () => { dragging = false; });
   band.addEventListener("keydown", (e) => {
