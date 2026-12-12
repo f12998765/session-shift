@@ -1,0 +1,6 @@
+const AUTH_BRIDGE_HEADER = "X-SessionShift-Bridge";
+const AUTH_BRIDGE_TIMEOUT_MS = 2e3;
+export {
+  AUTH_BRIDGE_HEADER,
+  AUTH_BRIDGE_TIMEOUT_MS
+};

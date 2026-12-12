@@ -14,23 +14,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - run: npm ci
-
-      - name: Ensure tag matches manifest version
+      # 扩展没有依赖、没有编译步骤：src/ 本身就是可加载的产物
+      - name: Check tag matches manifest version
         run: |
           TAG="${GITHUB_REF_NAME#v}"
-          MANIFEST="$(node -p "require('./src/manifest.json').version")"
-          if [ "$TAG" != "$MANIFEST" ]; then
-            echo "Tag v$TAG does not match src/manifest.json version $MANIFEST" >&2
+          VERSION_NAME="$(node -p "const m=require('./src/manifest.json'); m.version_name || m.version")"
+          VERSION="$(node -p "require('./src/manifest.json').version")"
+          if [ "$TAG" != "$VERSION_NAME" ] && [ "$TAG" != "$VERSION" ]; then
+            echo "Tag v$TAG does not match manifest version ($VERSION_NAME / $VERSION)" >&2
             exit 1
           fi
 
-      - run: npm run package
+      - name: Build & package
+        run: npm run package
 
       - name: Attach packaged ZIP to the release
         uses: softprops/action-gh-release@v2

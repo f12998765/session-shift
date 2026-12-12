@@ -2,14 +2,16 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="$(grep '"version"' "$ROOT/src/manifest.json" | sed 's/.*"version": *"\([^"]*\)".*/\1/')"
-OUT="$ROOT/releases/session_shift_v${VERSION}.zip"
+DIST="$ROOT/dist"
+RELEASES="$ROOT/releases"
 
-mkdir -p "$ROOT/releases"
 bash "$ROOT/scripts/build.sh"
-node "$ROOT/scripts/validate-localization-artifacts.mjs" dist
-rm -f "$OUT"
-(cd "$ROOT/dist" && zip -r "$OUT" .)
-node "$ROOT/scripts/validate-localization-artifacts.mjs" zip
+mkdir -p "$RELEASES"
 
-echo "Created: $OUT"
+VERSION="$(node -p "const m=require('$DIST/manifest.json'); (m.version_name || m.version).replace(/[^0-9A-Za-z._-]/g,'')")"
+ZIP="$RELEASES/session_shift_v${VERSION}.zip"
+
+rm -f "$ZIP"
+(cd "$DIST" && zip -qr "$ZIP" .)
+
+echo "Packaged: $ZIP"

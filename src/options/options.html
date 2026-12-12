@@ -1,189 +1,205 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>SessionShift — Options</title>
+  <title>SessionShift</title>
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
+<div class="win">
+  <aside class="side">
+    <div class="side-brand"><div class="logo">S</div><b>SessionShift</b><span id="brandVersion"></span></div>
+    <label class="side-search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索配置或收藏" autocomplete="off" style="border:0;background:transparent;outline:0;width:100%;font:inherit;color:inherit">
+    </label>
+    <button class="navi on" id="navProfiles"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/></svg></span>配置<span class="n" id="navProfileCount"></span></button>
+    <button class="navi" id="navFavorites"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.27 5.82.85-4.21 4.1.99 5.78L12 16.77l-5.2 2.73.99-5.78-4.21-4.1 5.82-.85L12 3.5Z"/></svg></span>收藏<span class="n" id="navFavCount"></span></button>
+    <button class="navi" id="navSettings"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg></span>设置</button>
+    <div class="sp" style="flex:1"></div>
+    <div class="side-foot">设置只保存在本地<br>导出文件含明文 cookie</div>
+  </aside>
 
-  <div class="opt-bg-glow" aria-hidden="true"></div>
-
-  <div class="opt-page" inert aria-busy="true">
-
-    <header class="opt-header">
-      <div class="opt-logo-wrap">
-        <img src="../icons/icon-128.png" class="opt-logo" alt="SessionShift">
-      </div>
-      <div class="opt-header-text">
-        <h1 class="opt-title">SessionShift</h1>
-        <p class="opt-sub" data-i18n="optionsSubtitle">Per-tab session isolation for Chrome.</p>
-      </div>
-      <span class="opt-version-chip" id="aboutVersion" data-i18n-aria-label="extensionVersionAriaLabel" aria-label="Extension version">v0.0.0</span>
-    </header>
-
-    <!-- Tab navigation -->
-    <nav class="opt-tabs" role="tablist">
-      <button class="opt-tab active" data-tab="settings" role="tab" id="tab-settings" aria-selected="true" aria-controls="panel-settings">
-        <svg class="opt-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
-        </svg>
-        <span data-i18n="tabSettings">Settings</span>
+  <main class="main">
+    <div class="toolbar">
+      <button class="back hidden" id="backBtn" aria-label="返回">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
-      <button class="opt-tab" data-tab="favorites" role="tab" id="tab-favorites" aria-selected="false" aria-controls="panel-favorites">
-        <svg class="opt-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5l2.6 5.27 5.82.85-4.21 4.1.99 5.78L12 16.77l-5.2 2.73.99-5.78-4.21-4.1 5.82-.85L12 3.5Z"/>
-        </svg>
-        <span data-i18n="tabFavorites">Favorites</span>
-      </button>
-      <button class="opt-tab" data-tab="about" role="tab" id="tab-about" aria-selected="false" aria-controls="panel-about">
-        <svg class="opt-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8h.01M11 12h1v4h1"/>
-        </svg>
-        <span data-i18n="tabAbout">About</span>
-      </button>
-    </nav>
-
-    <!-- Settings panel -->
-    <div id="panel-settings" class="opt-panel" role="tabpanel" aria-labelledby="tab-settings">
-
-      <section class="opt-section">
-        <h2 class="opt-section-title">
-          <svg class="opt-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-          </svg>
-          <span data-i18n="appearanceSectionTitle">Appearance</span>
-        </h2>
-        <label class="opt-setting-row">
-          <div class="opt-setting-info">
-            <span class="opt-setting-label" data-i18n="themeSettingLabel">Theme</span>
-            <span class="opt-setting-desc" data-i18n="themeSettingDesc">Override the OS color scheme preference</span>
-          </div>
-          <div class="opt-theme-picker" role="group" data-i18n-aria-label="themeGroupAriaLabel" aria-label="Theme">
-            <button class="opt-theme-btn" data-theme-val="dark"   data-i18n="themeNameDark"   aria-pressed="false">Dark</button>
-            <button class="opt-theme-btn" data-theme-val="system" data-i18n="themeNameSystem" aria-pressed="true" >System</button>
-            <button class="opt-theme-btn" data-theme-val="light"  data-i18n="themeNameLight"  aria-pressed="false">Light</button>
-          </div>
-        </label>
-        <label class="opt-setting-row">
-          <div class="opt-setting-info">
-            <span class="opt-setting-label" data-i18n="autoInheritLabel">Auto-open linked tabs in the same profile</span>
-            <span class="opt-setting-desc" data-i18n="autoInheritDesc">When enabled, tabs opened from a link (new-tab links, Ctrl-click, middle-click) on an isolated profile stay in that profile instead of using Chrome's default cookies.</span>
-          </div>
-          <input type="checkbox" id="autoInheritToggle" class="opt-toggle-checkbox">
-        </label>
-        <label class="opt-setting-row">
-          <div class="opt-setting-info">
-            <span class="opt-setting-label" data-i18n="groupTabsByProfileLabel">Group tabs by profile in the tab strip</span>
-            <span class="opt-setting-desc" data-i18n="groupTabsByProfileDesc">Puts each profile's tabs into a colored tab group. Chrome will ask permission to manage tab groups. This reorders your tabs, and group colors are limited to Chrome's 9 preset colors, so two profile colors may look the same.</span>
-            <span class="opt-setting-notice hidden" id="groupTabsDeniedNotice" data-i18n="groupTabsPermissionDeniedNotice" role="status">Permission declined. Tab grouping stays off.</span>
-          </div>
-          <input type="checkbox" id="groupTabsByProfileToggle" class="opt-toggle-checkbox">
-        </label>
-        <label class="opt-setting-row">
-          <div class="opt-setting-info">
-            <span class="opt-setting-label" data-i18n="languageSettingLabel">Language</span>
-            <span class="opt-setting-desc" data-i18n="languageSettingDesc">Applies to this popup, Options, and context menus. Chrome's own keyboard shortcuts, extension name, and description always follow your browser's language.</span>
-          </div>
-          <select id="languageSelect" class="opt-language-select" data-i18n-aria-label="languageSettingLabel" aria-label="Language"></select>
-        </label>
-      </section>
-
-      <section class="opt-section">
-        <h2 class="opt-section-title">
-          <svg class="opt-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <rect x="2" y="6" width="20" height="12" rx="2"/>
-            <path stroke-linecap="round" d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>
-          </svg>
-          <span data-i18n="shortcutsSectionTitle">Keyboard shortcuts</span>
-        </h2>
-        <p class="opt-setting-desc" data-i18n="shortcutsSectionDesc">Profile cycling moves the current tab to the next or previous profile and reloads it. It is off by default so Ctrl/⌘+Shift+Arrow keeps selecting text. Assign any keys in Chrome's shortcut settings.</p>
-        <ul class="opt-shortcut-list" id="shortcutList"></ul>
-        <button type="button" class="opt-ghost-link opt-shortcut-change" id="openShortcutsBtn">
-          <span data-i18n="shortcutsChangeButton">Change shortcuts</span>
-        </button>
-      </section>
-
+      <div><h1 id="pageTitle">配置</h1></div>
+      <span class="sub" id="pageSub"></span>
+      <span class="sp" style="flex:1"></span>
+      <div class="actions" id="pageActions"></div>
     </div>
 
-    <!-- Favorites panel -->
-    <div id="panel-favorites" class="opt-panel hidden" role="tabpanel" aria-labelledby="tab-favorites">
-
-      <section class="opt-section">
-        <h2 class="opt-section-title">
-          <svg class="opt-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5l2.6 5.27 5.82.85-4.21 4.1.99 5.78L12 16.77l-5.2 2.73.99-5.78-4.21-4.1 5.82-.85L12 3.5Z"/>
-          </svg>
-          <span data-i18n="tabFavorites">Favorites</span>
-        </h2>
-        <p class="opt-setting-desc opt-fav-desc" data-i18n="favoritesSectionDesc">Saved pages that open in a chosen profile. Save one with the star in the popup; rename, re-point or reorder it here.</p>
-        <div id="favoritesPanelBody"></div>
-        <p class="opt-fav-status" id="favoritesStatus" role="status" aria-live="polite"></p>
-      </section>
-
-    </div>
-
-    <!-- About panel -->
-    <div id="panel-about" class="opt-panel hidden" role="tabpanel" aria-labelledby="tab-about">
-
-      <section class="opt-section opt-about-hero">
-        <div class="opt-about-logo-wrap">
-          <img src="../icons/icon-128.png" class="opt-about-logo" alt="">
+    <div class="scroll">
+      <!-- 配置列表 -->
+      <div class="page on" id="page-profiles">
+        <div class="sec-h">配置</div>
+        <div class="card" id="profileList"></div>
+        <div class="sec-h" style="margin-top:16px"></div>
+        <div class="card">
+          <div class="row link" id="newProfileRow">
+            <span class="chip" style="background:rgba(120,120,128,.14);color:var(--accent);font-size:17px">＋</span>
+            <div class="tx"><b style="color:var(--accent)">新建配置</b><small>一套独立身份：cookie 与收藏都分开</small></div>
+          </div>
         </div>
-        <div class="opt-about-name">SessionShift</div>
-        <p class="opt-about-tagline" data-i18n="aboutTagline">A free, open-source Chrome extension for per-tab session isolation. Stay logged into multiple accounts on the same site, simultaneously.</p>
-      </section>
+      </div>
 
-      <section class="opt-section opt-support">
-        <h2 class="opt-section-title">
-          <svg class="opt-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-          </svg>
-          <span data-i18n="supportSectionTitle">Support the project</span>
-        </h2>
-        <p class="opt-support-desc" data-i18n="supportDesc">SessionShift is free and open-source. If it saves you time, consider a small tip — it keeps the project alive and ad-free.</p>
-        <a href="https://ko-fi.com/sessionshift" target="_blank" rel="noopener noreferrer" class="opt-cta">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
-            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/>
-            <path d="M6 1v3M10 1v3M14 1v3"/>
-          </svg>
-          <span data-i18n="supportCta">Support on Ko-fi</span>
-          <span class="opt-cta-arrow" aria-hidden="true">→</span>
-        </a>
-      </section>
+      <!-- 配置详情 -->
+      <div class="page" id="page-detail">
+        <div class="card" style="margin-top:4px">
+          <div class="row tall" style="padding-top:16px;padding-bottom:16px">
+            <span class="chip" id="dAvatar" style="width:44px;height:44px;border-radius:11px;font-size:17px">?</span>
+            <div class="tx">
+              <b style="font-size:15px;font-weight:600;letter-spacing:-.005em" id="dName">身份</b>
+              <small><span class="mono" id="dId"></span></small>
+              <small id="dMeta"></small>
+            </div>
 
-      <section class="opt-section">
-        <h2 class="opt-section-title">
-          <svg class="opt-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1 1M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1-1"/>
-          </svg>
-          <span data-i18n="linksSectionTitle">Links</span>
-        </h2>
-        <div class="opt-about-links">
-          <a href="https://github.com/anhkiet75/session-shift" target="_blank" rel="noopener noreferrer" class="opt-ghost-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="16 18 22 12 16 6"/>
-              <polyline points="8 6 2 12 8 18"/>
-            </svg>
-            <span data-i18n="githubLink">GitHub</span>
-          </a>
-          <a href="https://chromewebstore.google.com/detail/sessionshift/incpbanbmacagomhkmbjmncnhimngcmp" target="_blank" rel="noopener noreferrer" class="opt-ghost-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>
-            </svg>
-            <span data-i18n="chromeWebStoreLink">Chrome Web Store</span>
-          </a>
+          </div>
         </div>
-      </section>
 
+        <div class="sec-h">域名存储</div>
+        <div class="card" id="domainTable"></div>
+
+        <div class="sec-h">这个配置的收藏</div>
+        <div class="card" id="detailFavorites"></div>
+      </div>
+
+      <!-- 收藏 -->
+      <div class="page" id="page-favorites">
+        <div id="favoritesBody"></div>
+      </div>
+
+      <!-- 设置 -->
+      <div class="page" id="page-settings">
+        <div class="sec-h">外观</div>
+        <div class="card">
+          <div class="row tall">
+            <div class="tx"><b>主题</b><small>覆盖操作系统的配色方案</small></div>
+            <div class="themes" id="themes">
+              <button class="theme" data-theme-val="light"><span class="tp light"><span class="s"></span><span class="m"><i></i><i></i><i></i></span></span><span class="lbl">浅色</span></button>
+              <button class="theme" data-theme-val="dark"><span class="tp dark"><span class="s"></span><span class="m"><i></i><i></i><i></i></span></span><span class="lbl">深色</span></button>
+              <button class="theme on" data-theme-val="system"><span class="tp auto"><span class="h l"><i></i><i></i></span><span class="h d"><i></i><i></i></span></span><span class="lbl">跟随系统</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-h">行为</div>
+        <div class="card">
+          <div class="row tall">
+            <div class="tx"><b>自动在同一配置文件里打开链接的标签页</b><small>从隔离配置里点开的链接（新标签、Ctrl 点击、中键）会留在这个配置，不使用 Chrome 的默认 Cookie。</small></div>
+            <button class="sw" id="autoInheritToggle" role="switch" aria-checked="false"><i></i></button>
+          </div>
+          <div class="row tall">
+            <div class="tx"><b>在标签页栏里按配置文件分组</b><small>把同一配置的标签放进一个彩色标签组。Chrome 会请求管理标签组的权限，组颜色只有 9 种，可能重复。</small></div>
+            <button class="sw" id="groupTabsToggle" role="switch" aria-checked="false"><i></i></button>
+          </div>
+          <p class="warn hidden" id="groupTabsDeniedNotice">没有拿到标签组权限，无法开启。</p>
+        </div>
+
+        <div class="sec-h">语言</div>
+        <div class="card">
+          <div class="row">
+            <div class="tx"><b>界面语言</b><small>作用于扩展页面与右键菜单；Chrome 自己的快捷键和扩展名称跟随浏览器。</small></div>
+            <select class="select" id="languageSelect"></select>
+          </div>
+        </div>
+
+        <div class="sec-h">键盘快捷键</div>
+        <div class="card">
+          <div class="row">
+            <div class="tx"><b>打开 SessionShift</b></div>
+            <span class="kbd" data-command="_execute_action">未设置</span>
+            <button class="btn ghost" data-shortcut-open>更改</button>
+          </div>
+          <div class="row">
+            <div class="tx"><b>下一个配置</b></div>
+            <span class="kbd" data-command="session-next">未设置</span>
+            <button class="btn ghost" data-shortcut-open>更改</button>
+          </div>
+          <div class="row">
+            <div class="tx"><b>上一个配置</b></div>
+            <span class="kbd" data-command="session-prev">未设置</span>
+            <button class="btn ghost" data-shortcut-open>更改</button>
+          </div>
+        </div>
+
+        <div class="sec-h">备份与恢复</div>
+        <div class="card">
+          <div class="row tall">
+            <div class="tx"><b>导出全部</b><small>配置 + cookie + 收藏，一个 JSON 文件（明文 cookie，等同于登录凭据）。</small></div>
+            <button class="btn" id="backupImportBtn">导入</button>
+            <button class="btn primary" id="backupExportBtn">导出</button>
+          </div>
+        </div>
+        <p class="status" id="statusLine" role="status" aria-live="polite"></p>
+      </div>
     </div>
+  </main>
+</div>
 
+<div class="sheet hidden" id="editSheet">
+  <div class="sheet-card">
+    <div class="sheet-head">编辑收藏</div>
+    <div class="sheet-body">
+      <div class="field"><label>名称</label><input id="editLabel" type="text" maxlength="100"></div>
+      <div class="field"><label>地址</label><input id="editUrl" type="text"></div>
+      <div class="field">
+        <label>颜色</label>
+        <div class="color-row">
+          <div class="band" id="editBand" role="slider" aria-label="色相" tabindex="0"><i></i><span class="thumb" id="bandThumb"></span></div>
+          <input id="editHex" class="hex" type="text" spellcheck="false" maxlength="7">
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="cancel" id="editCancel">取消</button>
+      <button class="save" id="editSave">保存</button>
+    </div>
   </div>
+</div>
 
-  <script type="module" src="options.js"></script>
+<div class="sheet hidden" id="profileSheet">
+  <div class="sheet-card">
+    <div class="sheet-head">编辑配置</div>
+    <div class="sheet-body">
+      <div class="field"><label>名称</label><input id="pEditName" type="text" maxlength="100"></div>
+      <div class="field">
+        <label>颜色</label>
+        <div class="color-row">
+          <div class="band" id="pBand" role="slider" aria-label="色相" tabindex="0"><i></i><span class="thumb" id="pThumb"></span></div>
+          <input id="pHex" class="hex" type="text" spellcheck="false" maxlength="7">
+        </div>
+      </div>
+      <div class="field"><label>配置 ID</label><input id="pId" type="text" readonly style="font-family:var(--mono);font-size:11.5px;color:var(--tx3)"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="cancel" id="pCancel">取消</button>
+      <button class="save" id="pSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet hidden" id="dataSheet">
+  <div class="sheet-card wide">
+    <div class="sheet-head" id="dataTitle">数据</div>
+    <div class="sheet-body">
+      <p class="data-hint" id="dataHint"></p>
+      <textarea id="dataText" spellcheck="false" autocomplete="off"></textarea>
+    </div>
+    <div class="sheet-foot">
+      <button class="cancel" id="dataCancel">取消</button>
+      <button class="save muted" id="dataCopy">复制</button>
+      <button class="save" id="dataSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="importProfilesFile" accept="application/json,.json" hidden>
+<input type="file" id="importProfileFile" accept="application/json,.json" hidden>
+<input type="file" id="importFavFile" accept="application/json,.json" hidden>
+<input type="file" id="backupFileInput" accept="application/json,.json" hidden>
+<script type="module" src="options.js"></script>
 </body>
 </html>
